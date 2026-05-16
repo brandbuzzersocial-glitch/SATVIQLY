@@ -23,22 +23,22 @@ export default function Mission() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "top 70%",
+        start: "top 90%",
         toggleActions: "play none none reverse"
       }
     });
 
     tl.fromTo(titleSplit.words,
-      { y: 50, opacity: 0, filter: 'blur(10px)' },
+      { y: 50, opacity: 0, filter: 'blur(4px)' },
       { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.05, ease: 'power4.out' }
     )
     .fromTo(textSplit.lines,
-      { y: 20, opacity: 0, filter: 'blur(5px)' },
+      { y: 20, opacity: 0, filter: 'blur(4px)' },
       { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.1, ease: 'power3.out' },
       "-=0.6"
     )
     .fromTo(imageRef.current,
-      { opacity: 0, scale: 0.9, x: 50, filter: 'blur(15px)' },
+      { opacity: 0, scale: 0.9, x: 50, filter: 'blur(4px)' },
       { opacity: 1, scale: 1, x: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' },
       "-=1"
     )
