@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monk Fruit Hero</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #F4F7EE;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160/build/three.module.js";
+// import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160/examples/jsm/loaders/GLTFLoader.js";
+
+// ---------------- SCENE ----------------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#F4F7EE");
+
+// ---------------- CAMERA ----------------
+const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0, 5);
+
+// ---------------- RENDERER ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.physicallyCorrectLights = true;
+document.body.appendChild(renderer.domElement);
+
+// ---------------- LIGHTING (High-key) ----------------
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(-2, 2, 3);
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
+fillLight.position.set(2, 1, 2);
+scene.add(fillLight);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(ambientLight);
+
+// ---------------- MONK FRUIT MODEL (Mocked as Sphere) ----------------
+// Since we don't have the .glb file, I'll use a procedural sphere 
+// to demonstrate the animation effect.
+const geometryFruit = new THREE.SphereGeometry(0.4, 64, 64);
+const materialFruit = new THREE.MeshStandardMaterial({
+    color: 0x87A96B, // sage green
+    roughness: 0.8,
+    metalness: 0.0
+});
+const fruit = new THREE.Mesh(geometryFruit, materialFruit);
+fruit.position.set(1.5, 0, 0);
+fruit.scale.set(1.2, 1.2, 1.2);
+scene.add(fruit);
+
+// ---------------- PARTICLE SYSTEM ----------------
+const particleCount = 600;
+
+const positions = new Float32Array(particleCount * 3);
+const velocities = [];
+
+for (let i = 0; i < particleCount; i++) {
+  // Start particles near fruit position
+  const x = 1.5 + (Math.random() - 0.5) * 0.4;
+  const y = (Math.random() - 0.5) * 0.4;
+  const z = (Math.random() - 0.5) * 0.4;
+
+  positions[i * 3] = x;
+  positions[i * 3 + 1] = y;
+  positions[i * 3 + 2] = z;
+
+  velocities.push({
+    x: (Math.random() - 0.5) * 0.002,
+    y: Math.random() * 0.003 + 0.001, // upward drift
+    z: (Math.random() - 0.5) * 0.002
+  });
+}
+
+const geometry = new THREE.BufferGeometry();
+geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+const material = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 0.02,
+  transparent: true,
+  opacity: 0.6,
+  depthWrite: false
+});
+
+const particles = new THREE.Points(geometry, material);
+scene.add(particles);
+
+// ---------------- ANIMATION LOOP ----------------
+function animate() {
+  requestAnimationFrame(animate);
+
+  // Slowly rotate the fruit
+  fruit.rotation.y += 0.005;
+
+  const positions = particles.geometry.attributes.position.array;
+
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3] += velocities[i].x;
+    positions[i * 3 + 1] += velocities[i].y;
+    positions[i * 3 + 2] += velocities[i].z;
+
+    // Reset particles (seamless loop illusion)
+    if (positions[i * 3 + 1] > 1) {
+      positions[i * 3] = 1.5 + (Math.random() - 0.5) * 0.4;
+      positions[i * 3 + 1] = -0.2;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 0.4;
+    }
+  }
+
+  particles.geometry.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ---------------- RESIZE ----------------
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+</body>
+</html>

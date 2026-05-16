@@ -9,6 +9,7 @@ import WhyNotErythritol from '@/components/sections/WhyNotErythritol';
 import Applications from '@/components/sections/Applications';
 import Certifications from '@/components/sections/Certifications';
 import Pipeline from '@/components/sections/Pipeline';
+import ImpactStats from '@/components/sections/ImpactStats';
 import CTA from '@/components/sections/CTA';
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <Applications />
       <Certifications />
       <Pipeline />
+      <ImpactStats />
       <CTA />
     </main>
   );
