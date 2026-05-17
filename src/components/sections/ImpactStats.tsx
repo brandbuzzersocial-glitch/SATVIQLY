@@ -32,11 +32,11 @@ export default function ImpactStats() {
     });
 
     tl.fromTo(titleSplit.words,
-      { y: 50, opacity: 0, filter: 'blur(4px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.05, ease: 'power4.out' }
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, stagger: 0.05, ease: 'power4.out' }
     )
     .fromTo(gridRef.current.children,
-      { y: 40, opacity: 0, filter: 'blur(4px)' },
+      { y: 40, opacity: 0 },
       { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: 'power3.out' },
       "-=0.5"
     );

@@ -33,17 +33,17 @@ export default function MaillardScience() {
     });
 
     tl.fromTo(titleSplit.words,
-      { y: 50, opacity: 0, filter: 'blur(4px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.05, ease: 'power4.out' }
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, stagger: 0.05, ease: 'power4.out' }
     )
     .fromTo(textSplit.lines,
-      { y: 20, opacity: 0, filter: 'blur(4px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.1, ease: 'power3.out' },
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' },
       "-=0.6"
     )
     .fromTo(imageRef.current,
-      { opacity: 0, scale: 0.9, x: 50, filter: 'blur(4px)' },
-      { opacity: 1, scale: 1, x: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' },
+      { opacity: 0, scale: 0.9, x: 50 },
+      { opacity: 1, scale: 1, x: 0, duration: 1.2, ease: 'power3.out' },
       "-=1"
     )
     .fromTo(heatCardRef.current,

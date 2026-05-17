@@ -18,12 +18,12 @@ export default function Hero() {
     const tl = gsap.timeline();
 
     tl.fromTo(headingSplit.words, 
-      { y: 100, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.05, ease: 'power4.out' }
+      { y: 100, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, stagger: 0.05, ease: 'power4.out' }
     )
     .fromTo(subtextSplit.lines,
-      { y: 20, opacity: 0, filter: 'blur(5px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.1, ease: 'power3.out' },
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out' },
       "-=0.8"
     )
     .fromTo(btnGroupRef.current,

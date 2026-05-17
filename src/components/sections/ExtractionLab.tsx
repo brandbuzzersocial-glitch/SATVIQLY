@@ -46,18 +46,18 @@ export default function ExtractionLab() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "top 70%",
+        start: "top 90%",
         toggleActions: "play none none reverse"
       }
     });
 
     tl.fromTo(titleSplit.words,
-      { y: 50, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.05, ease: 'power4.out' }
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, stagger: 0.05, ease: 'power4.out' }
     )
     .fromTo(pipelineRef.current.querySelectorAll('.pipeline-step'),
-      { y: 50, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.15, duration: 1, ease: 'power3.out' },
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.15, duration: 1, ease: 'power3.out' },
       "-=0.5"
     );
 

@@ -91,8 +91,9 @@ section {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 0; /* Lower than section content */
+  z-index: 0;
   pointer-events: none;
+  filter: blur(3px); /* Soft premium depth for particles */
 }
 
 .split-line {
